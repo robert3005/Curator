@@ -10,7 +10,7 @@ modality: "text-only"
 
 # Save and Export Text Data
 
-After processing your text datasets with NeMo Curator, use writer stages to export curated data for downstream use. Curator provides writers for common formats (JSONL, Parquet, Lance) as well as specialized writers for training frameworks.
+After processing your text datasets with NeMo Curator, use writer stages to export curated data for downstream use. Curator provides writers for common formats (JSONL, Parquet, Lance, Vortex) as well as specialized writers for training frameworks.
 
 ## Lance Datasets
 
@@ -40,6 +40,31 @@ Use `mode="create"` for a new dataset, `mode="append"` to add fragments, or
 `write_kwargs["checkpoint_storage_options"]`. Pass the same values to
 `commit_lance_checkpoint` as `dataset_storage_options` and `checkpoint_storage_options`,
 respectively.
+
+## Vortex Files
+
+`VortexWriter` writes each `DocumentBatch` to one [Vortex](https://vortex.dev/) file.
+Install the optional dependency with `pip install "nemo-curator[vortex]"`.
+
+```python
+from nemo_curator.stages.text.io.writer import VortexWriter
+
+pipeline.add_stage(VortexWriter(path="s3://bucket/curated/"))
+```
+
+Use `fields` to write a subset of the columns. Set `write_kwargs={"compact": True}` for
+stronger compression: files are smaller, and writes and reads are slower. Pass filesystem
+options as `write_kwargs["storage_options"]`. S3 and GCS files are written through the
+native Vortex object store.
+
+Vortex compresses text more than Parquet with its default settings, so a Vortex write uses
+more CPU time than a Parquet write. Files are smaller, and reads are faster.
+
+Each `VortexWriter` task reserves 1 CPU, the same as a reader task, so that Ray Data can
+run the read and the write of a batch in one task. The writer compresses with 4 Vortex
+threads, or with one thread for each reserved CPU if you reserve more. To reserve more,
+use `VortexWriter(...).with_(resources=Resources(cpus=8))`. The `VORTEX_MAX_THREADS`
+environment variable, when set, overrides the thread count.
 
 ## Megatron Tokenization
 

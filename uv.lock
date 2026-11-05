@@ -5766,6 +5766,7 @@ all = [
     { name = "transformers" },
     { name = "vllm", version = "0.22.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform != 'darwin' and sys_platform != 'linux'" },
     { name = "vllm", version = "0.22.0", source = { registry = "https://wheels.vllm.ai/0.22.0/cu130" }, extra = ["otel", "runai"], marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "vortex-data" },
     { name = "warcio" },
     { name = "wget" },
     { name = "whisperx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
@@ -6133,6 +6134,9 @@ vllm = [
     { name = "quack-kernels", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
     { name = "vllm", version = "0.22.0", source = { registry = "https://wheels.vllm.ai/0.22.0/cu130" }, extra = ["otel", "runai"], marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
 ]
+vortex = [
+    { name = "vortex-data" },
+]
 
 [package.dev-dependencies]
 build = [
@@ -6251,6 +6255,7 @@ requires-dist = [
     { name = "nemo-curator", extras = ["vllm"], marker = "extra == 'interleaved-cuda13'" },
     { name = "nemo-curator", extras = ["vllm"], marker = "extra == 'text-cuda13'" },
     { name = "nemo-curator", extras = ["vllm"], marker = "extra == 'video-cuda13'" },
+    { name = "nemo-curator", extras = ["vortex"], marker = "extra == 'all'" },
     { name = "nemo-text-processing", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'audio-common') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'audio-common')" },
     { name = "nemo-toolkit", extras = ["asr"], marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'audio-common') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'audio-common')", specifier = ">=2.7.2" },
     { name = "nixl-cu13", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'inference-server') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'inference-server')", specifier = ">=0.10.0", index = "https://pypi.org/simple" },
@@ -6332,11 +6337,12 @@ requires-dist = [
     { name = "vllm", marker = "platform_machine == 'x86_64' and sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'math-cuda13'", specifier = ">=0.13" },
     { name = "vllm", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'math-cuda13'", specifier = ">=0.13", index = "https://wheels.vllm.ai/0.22.0/cu130" },
     { name = "vllm", extras = ["flashinfer", "otel", "runai"], marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'vllm') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'vllm')", specifier = "==0.22.0", index = "https://wheels.vllm.ai/0.22.0/cu130" },
+    { name = "vortex-data", marker = "extra == 'vortex'", specifier = ">=0.90.0" },
     { name = "warcio", marker = "extra == 'text-cpu'" },
     { name = "wget", marker = "extra == 'audio-common'" },
     { name = "whisperx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'audio-common') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'audio-common')", specifier = ">=3.8.4" },
 ]
-provides-extras = ["cuda13", "cv2", "vllm", "inference-server", "deduplication-cuda13", "audio-common", "audio-simulation", "audio-cpu", "audio-cuda13", "audio-tensorrt", "image-cpu", "image-cuda13", "translation-common", "translation-metrics", "translation-segmentation", "translation-aws", "translation-google", "translation-nmt", "translation-all", "text-cpu", "lance", "text-cuda13", "video-cpu", "video-cuda13", "video-media", "math-cpu", "math-cuda13", "interleaved-cpu", "interleaved-cuda13", "sdg-cpu", "sdg-cuda13", "all"]
+provides-extras = ["cuda13", "cv2", "vllm", "inference-server", "deduplication-cuda13", "audio-common", "audio-simulation", "audio-cpu", "audio-cuda13", "audio-tensorrt", "image-cpu", "image-cuda13", "translation-common", "translation-metrics", "translation-segmentation", "translation-aws", "translation-google", "translation-nmt", "translation-all", "text-cpu", "lance", "vortex", "text-cuda13", "video-cpu", "video-cuda13", "video-media", "math-cpu", "math-cuda13", "interleaved-cpu", "interleaved-cuda13", "sdg-cpu", "sdg-cuda13", "all"]
 
 [package.metadata.requires-dev]
 build = [
@@ -11431,6 +11437,18 @@ wheels = [
 ]
 
 [[package]]
+name = "substrait"
+version = "0.24.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "protobuf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/40/99/48c601b6627609ffaea473f603006ff1ded88189ccd1260f58d9a340d88c/substrait-0.24.2.tar.gz", hash = "sha256:743cc352e96b0927b2cd37cd5a8fdac0a96a68df9600bd104fc36aebd222a836", size = 185019, upload-time = "2025-09-15T14:58:29.678Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d3/9c/a67b8d3e10e0bb26d68325bbd3752422aa8dfcc324f2fa18adf0e6acfb15/substrait-0.24.2-py3-none-any.whl", hash = "sha256:d1d475833566fa9d67eed3273456883c0568486ccced92b524b31709d2817e19", size = 155429, upload-time = "2025-09-15T14:58:28.031Z" },
+]
+
+[[package]]
 name = "supervisor"
 version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -12473,6 +12491,23 @@ otel = [
 ]
 runai = [
     { name = "runai-model-streamer", extra = ["azure", "gcs", "s3"] },
+]
+
+[[package]]
+name = "vortex-data"
+version = "0.91.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyarrow" },
+    { name = "substrait" },
+    { name = "typing-extensions" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/da/ed465200eb830c26e6c28ad9fff74cd279c6a004456870b60a9349752921/vortex_data-0.91.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:405c8683a92c7b2aa416bf9914deb00b5d6189af203ebf176761902d705f7aa9", size = 45449364, upload-time = "2026-11-04T18:37:15.977Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/6c/80ec7dbf6f4576d53b737b07fee8118d62d3dc0f6e45382591587cc3aad2/vortex_data-0.91.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:53fc8a7d5c4e1b7e44095b6f131e11a650bbf4ad4c6ea8be6e2c04f36561b23c", size = 44202130, upload-time = "2026-11-04T18:37:26.686Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/64/e06a645970ac14573c9ad457d19c80db11abec691918f218b45a5c858aa3/vortex_data-0.91.0-cp311-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:d5bf2c36a171f2f19319e0f8ef0e4edd7febe37e4615cb5968970f9a540d1089", size = 42484183, upload-time = "2026-11-04T18:37:29.854Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/7a/d225eb6af1a98477a29602f85451fa8d884154a095acc0c6033dc7bf011a/vortex_data-0.91.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:19ffe0d53a6fb466576f4972fa6af24f6b69ea4ea8d78f623c3425bcbf52e4d3", size = 44010000, upload-time = "2026-11-04T18:37:32.705Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/d8/1bfe3bff662202e56cf9d706d9b8ede16c945ca5b9725163835fc51ef70a/vortex_data-0.91.0-cp311-abi3-win_amd64.whl", hash = "sha256:3439bcdfbf89b55d50673a3842cec132a011d6413f9b45c4581e39a0548fe34e", size = 46272689, upload-time = "2026-11-04T18:37:35.618Z" },
 ]
 
 [[package]]

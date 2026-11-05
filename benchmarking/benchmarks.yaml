@@ -46,6 +46,11 @@ datasets:
       path: "{datasets_path}/tinystories/parquet_data"
     - type: "jsonl"
       path: "{datasets_path}/tinystories/jsonl_data"
+    # Created from parquet_data by the tinystories_text_io_formats data setup.
+    - type: "vortex"
+      path: "{datasets_path}/tinystories/vortex_data"
+    - type: "lance"
+      path: "{datasets_path}/tinystories/lance_data"
   - name: "commoncrawl"
     formats:
     - type: "jsonl"
@@ -929,6 +934,164 @@ entries:
     requirements:
       - metric: throughput_docs_per_sec
         min_value: 40000
+
+  # Read all columns with the stock reader of each format. Compare the text_io_read_* entries with each other.
+  - name: text_io_read_parquet_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,parquet}
+      --input-filetype=parquet
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+    ray:
+      num_gpus: 0
+
+  - name: text_io_read_jsonl_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,jsonl}
+      --input-filetype=jsonl
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+    ray:
+      num_gpus: 0
+
+  - name: text_io_read_lance_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,lance}
+      --input-filetype=lance
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+    ray:
+      num_gpus: 0
+
+  - name: text_io_read_vortex_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,vortex}
+      --input-filetype=vortex
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+    ray:
+      num_gpus: 0
+
+  # Read all columns, then write them in the same format. Compare the text_io_roundtrip_* entries with each other.
+  - name: text_io_roundtrip_parquet_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,parquet}
+      --input-filetype=parquet
+      --output-filetype=parquet
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+          - write_stage_time_s
+          - output_size_bytes
+    ray:
+      num_gpus: 0
+
+  - name: text_io_roundtrip_jsonl_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,jsonl}
+      --input-filetype=jsonl
+      --output-filetype=jsonl
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+          - write_stage_time_s
+          - output_size_bytes
+    ray:
+      num_gpus: 0
+
+  - name: text_io_roundtrip_lance_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,lance}
+      --input-filetype=lance
+      --output-filetype=lance
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+          - write_stage_time_s
+          - output_size_bytes
+    ray:
+      num_gpus: 0
+
+  - name: text_io_roundtrip_vortex_raydata
+    enabled: true
+    script: text_io_benchmark.py
+    args: >-
+      --benchmark-results-path={session_entry_dir}
+      --output-path={session_entry_dir}/scratch/output
+      --executor=ray_data
+      --input-path={dataset:tinystories,vortex}
+      --input-filetype=vortex
+      --output-filetype=vortex
+    timeout_s: 1200
+    sink_data:
+      - name: slack
+        additional_metrics:
+          - throughput_docs_per_sec
+          - read_stage_time_s
+          - write_stage_time_s
+          - output_size_bytes
+    ray:
+      num_gpus: 0
 
   - name: image_curation_raydata
     enabled: true

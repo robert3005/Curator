@@ -248,6 +248,10 @@ lance = [
     "pylance>=7",
 ]
 
+vortex = [
+    "vortex-data>=0.90.0",
+]
+
 text_cuda13 = [
     "nemo_curator[cuda13]",
     "nemo_curator[deduplication_cuda13]",
@@ -327,6 +331,7 @@ all = [
     "nemo_curator[inference_server]",
     "nemo_curator[interleaved_cuda13]",
     "nemo_curator[lance]",
+    "nemo_curator[vortex]",
     "nemo_curator[math_cuda13]",
     "nemo_curator[sdg_cuda13]",
     "nemo_curator[text_cuda13]",

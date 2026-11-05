@@ -1,6 +1,15 @@
 # One-time benchmark data staging.
 
 data_setups:
+  # Convert the TinyStories Parquet files for the text_io_* benchmarks.
+  - name: tinystories_text_io_formats
+    enabled: true
+    script: prepare_text_io_data.py
+    args: >-
+      --input-path {datasets_path}/tinystories/parquet_data
+      --output-path {datasets_path}/tinystories
+      --formats vortex,lance
+
   - name: librispeech_all_750h
     enabled: true
     script: prepare_librispeech_data.py

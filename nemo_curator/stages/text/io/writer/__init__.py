@@ -18,6 +18,7 @@ _LAZY = {
     "JsonlWriter": ".jsonl",
     "LanceWriter": ".lance",
     "ParquetWriter": ".parquet",
+    "VortexWriter": ".vortex",
     "commit_lance_checkpoint": ".lance",
 }
 

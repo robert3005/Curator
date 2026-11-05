@@ -129,13 +129,56 @@ through `read_kwargs`, for example `read_kwargs={"storage_options": {...}}`.
 
 </Tab>
 
+<Tab title="Vortex Reader">
+:sync: vortex
+
+[Vortex](https://vortex.dev/) is a columnar file format with fast scans and random access.
+Install the optional Vortex dependency before using this reader:
+
+```bash
+pip install "nemo-curator[vortex]"
+```
+
+Add a Vortex reader to your pipeline:
+
+```python
+import vortex.expr as ve
+
+from nemo_curator.stages.text.io.reader import VortexReader
+
+reader = VortexReader(
+    file_paths="s3://bucket/corpus/",
+    fields=["text", "url"],
+    read_kwargs={"filter": ve.column("language") == "en"},
+)
+pipeline.add_stage(reader)
+```
+
+The reader returns PyArrow-backed batches. It reads only the columns in `fields`, and
+applies the optional `filter` expression inside the scan, so it does not read rows that
+the filter removes. The filter columns do not need to be in `fields`.
+
+| `read_kwargs` key | Description | Default |
+| --- | --- | --- |
+| `storage_options` | Options for the fsspec filesystem, such as credentials | None |
+| `filter` | A `vortex.expr` expression. Only rows where it is true are read. | None |
+| `concurrency` | File splits in flight for each file | 8 for local files, 32 for remote files |
+| `view_types` | Return Arrow string and binary view types instead of large types | False |
+
+Local files are memory-mapped. S3 and GCS files are read through the native Vortex object
+store, with the credentials of the fsspec filesystem. Other remote filesystems use fsspec.
+The reader caches file footers, so input files must not change while a pipeline runs.
+Set the `VORTEX_MAX_THREADS` environment variable to limit the Vortex worker threads.
+
+</Tab>
+
 </Tabs>
 
 ## Reader Configuration
 
 ### Common Parameters
 
-`JsonlReader` and `ParquetReader` support these configuration options:
+`JsonlReader`, `ParquetReader`, and `VortexReader` support these configuration options:
 
 | Parameter | Type | Description | Default |
 | --- | --- | --- | --- |

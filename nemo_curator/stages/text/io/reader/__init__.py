@@ -18,6 +18,7 @@ _LAZY = {
     "JsonlReader": ".jsonl",
     "LanceReader": ".lance",
     "ParquetReader": ".parquet",
+    "VortexReader": ".vortex",
 }
 
 __all__ = list(_LAZY)
